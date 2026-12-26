@@ -1,0 +1,6 @@
+PySide6
+requests
+mss
+Pillow
+keyboard
+python-dotenv
