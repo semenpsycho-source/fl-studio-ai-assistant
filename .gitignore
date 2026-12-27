@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 venv/
 screen_test.png
+
+# Личные данные и мусор (не коммитить)
+data/tutor.db
+data/screenshots/
+logs/
+*.log
