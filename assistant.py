@@ -64,6 +64,14 @@ class AssistantWindow(QWidget):
 
         self.setWindowFlag(Qt.WindowStaysOnTopHint, True)
 
+        # Background image
+        import os
+        bg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "background.jpg")
+        if os.path.exists(bg):
+            self.setStyleSheet(
+                "QWidget { background-image: url(%s); background-repeat: no-repeat; background-position: center; background-size: cover; }" % bg.replace(chr(92), '/')
+            )
+
         self.worker = None
         self.hotkey_handle = None
 

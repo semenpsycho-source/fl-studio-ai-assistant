@@ -26,6 +26,7 @@ Source: "requirements.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "install.ps1"; DestDir: "{app}"; Flags: ignoreversion
 Source: "README.md"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "data	extbook.json"; DestDir: "{app}\data"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "assetsackground.jpg"; DestDir: "{app}ssets"; Flags: ignoreversion skipifsourcedoesntexist
 
 [Run]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install.ps1"" -NoLaunch"; WorkingDir: "{app}"; StatusMsg: "Установка (venv + pip + Ollama)..."; Flags: runhidden waituntilterminated
