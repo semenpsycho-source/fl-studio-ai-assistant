@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$NoLaunch
 )
 
@@ -64,7 +64,40 @@ if ($LASTEXITCODE -ne 0) {
 }
 Write-Ok "Зависимости установлены"
 
-Write-Step "4. Ярлык на рабочем столе (без консоли)"
+Write-Step "4. Ollama и модель (пропускаем, если уже установлены)"
+$ollamaCmd = Get-Command ollama -ErrorAction SilentlyContinue
+if (-not $ollamaCmd) {
+    # try common path
+    $ollamaPath = Join-Path $env:LOCALAPPDATA "Programs\Ollama\ollama.exe"
+    if (Test-Path -LiteralPath $ollamaPath) { $ollamaCmd = Get-Item $ollamaPath }
+}
+if (-not $ollamaCmd) {
+    Write-Warn "Ollama не найдена. Установка через winget..."
+    $winget = Get-Command winget -ErrorAction SilentlyContinue
+    if ($winget) {
+        & winget install --id Ollama.Ollama -e --accept-source-agreements --accept-package-agreements
+        $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+        $ollamaCmd = Get-Command ollama -ErrorAction SilentlyContinue
+    }
+}
+if ($ollamaCmd) {
+    Write-Ok "Ollama установлена"
+    # check model
+    $modelName = "qwen3-vl:8b-instruct"
+    $models = & ollama list 2>$null
+    if ($models -match $modelName) {
+        Write-Ok "Модель $modelName уже есть — пропускаем загрузку"
+    } else {
+        Write-Host "Загрузка модели $modelName (может занять время)..."
+        & ollama pull $modelName
+        if ($LASTEXITCODE -ne 0) { Write-Warn "Не удалось загрузить модель. Запусти 'ollama pull $modelName' вручную." }
+        else { Write-Ok "Модель загружена" }
+    }
+} else {
+    Write-Warn "Ollama не установлена. Установи с https://ollama.com и выполни 'ollama pull qwen3-vl:8b-instruct'."
+}
+
+Write-Step "5. Ярлык на рабочем столе (без консоли)"
 if (-not (Test-Path -LiteralPath $venvPythonw)) {
     Write-Fail "Не найден pythonw.exe в .venv."
     Read-Host "Нажми Enter для выхода"
