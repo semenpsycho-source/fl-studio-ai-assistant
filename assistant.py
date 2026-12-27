@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
     QListWidgetItem, QSplitter
 )
 from PySide6.QtCore import QThread, Signal, Qt
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QIcon
 
 from config import BASE_DIR
 sys.path.insert(0, str(BASE_DIR))
@@ -59,13 +59,15 @@ class AssistantWindow(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("FL Studio AI Репетитор")
+        _icon = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "icon.ico")
+        if os.path.exists(_icon):
+            self.setWindowIcon(QIcon(_icon))
         self.resize(900, 700)
         self.setMinimumSize(640, 480)
 
         self.setWindowFlag(Qt.WindowStaysOnTopHint, True)
 
         # Background image
-        import os
         bg = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "background.jpg")
         if os.path.exists(bg):
             self.setStyleSheet(

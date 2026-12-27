@@ -109,6 +109,7 @@ $shortcut.TargetPath = $venvPythonw
 $shortcut.Arguments = "`"assistant.py`""
 $shortcut.WorkingDirectory = $root
 $shortcut.Description = "FL Studio AI Репетитор"
+$shortcut.IconLocation = "$root\assets\icon.ico"
 $shortcut.Save()
 Write-Ok "Ярлык: $shortcutPath"
 
